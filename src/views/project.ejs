@@ -1,3 +1,4 @@
+
 <%- include('partials/header') %>
 
 <main class="container">
@@ -29,32 +30,51 @@
         <strong>Date:</strong>
         <%= project.formatted_date %>
       </p>
+
+      <p>
+        <a href="/project/edit/<%= project.project_id %>">
+          Edit Project
+        </a>
+      </p>
     </section>
 
     <section>
       <h2>Project Categories</h2>
 
-      <% if (categories && categories.length > 0) { %>
+      <form
+        action="/project/<%= project.project_id %>/categories"
+        method="POST"
+      >
 
-        <div class="card-grid">
+        <% if (categories && categories.length > 0) { %>
 
           <% categories.forEach(category => { %>
 
-            <article class="card">
-              <a href="/category/<%= category.category_id %>">
+            <div>
+              <input
+                type="checkbox"
+                id="category_<%= category.category_id %>"
+                name="category_ids"
+                value="<%= category.category_id %>"
+                <%= assignedCategoryIds.includes(category.category_id) ? "checked" : "" %>
+              >
+
+              <label for="category_<%= category.category_id %>">
                 <%= category.category_name %>
-              </a>
-            </article>
+              </label>
+            </div>
 
           <% }) %>
 
-        </div>
+          <button type="submit">Save Categories</button>
 
-      <% } else { %>
+        <% } else { %>
 
-        <p>No categories have been assigned to this project.</p>
+          <p>No categories are available.</p>
 
-      <% } %>
+        <% } %>
+
+      </form>
     </section>
 
   <% } %>

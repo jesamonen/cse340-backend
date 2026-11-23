@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+
+<main class="container">
+
+  <section class="page-heading">
+    <h1>Add Category</h1>
+    <p>Enter the name of the new service project category.</p>
+  </section>
+
+  <form action="/categories/new-category" method="POST">
+
+    <div>
+      <label for="category_name">Category Name</label>
+      <input
+        type="text"
+        id="category_name"
+        name="category_name"
+        maxlength="100"
+        required
+      >
+    </div>
+
+    <button type="submit">Create Category</button>
+
+  </form>
+
+  <p>
+    <a href="/categories">Back to Categories</a>
+  </p>
+
+</main>
+
+<%- include('../partials/footer') %>

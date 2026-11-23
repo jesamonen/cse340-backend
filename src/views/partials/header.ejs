@@ -21,3 +21,19 @@
       </nav>
     </div>
   </header>
+
+  <% if (messages && messages.success) { %>
+    <div class="container" role="status">
+      <% messages.success.forEach(message => { %>
+        <p><%= message %></p>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <% if (messages && messages.error) { %>
+    <div class="container" role="alert">
+      <% messages.error.forEach(message => { %>
+        <p><%= message %></p>
+      <% }) %>
+    </div>
+  <% } %>

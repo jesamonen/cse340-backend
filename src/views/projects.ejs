@@ -1,10 +1,15 @@
-﻿<%- include('partials/header') %>
+﻿
+<%- include('partials/header') %>
 
 <main class="container">
 
   <section class="page-heading">
     <h1>Community Service Projects</h1>
     <p>Explore activities that help improve lives and strengthen communities.</p>
+
+    <p>
+      <a href="/projects/new">Add New Project</a>
+    </p>
   </section>
 
   <section class="card-grid">
@@ -41,6 +46,12 @@
           <a href="/project/<%= project.project_id %>">
             View Project Details
           </a>
+
+          <p>
+            <a href="/project/edit/<%= project.project_id %>">
+              Edit Project
+            </a>
+          </p>
 
         </article>
 

@@ -93,6 +93,7 @@ const getProjectById = async (projectId) => {
       sp.title,
       sp.description,
       sp.location,
+      sp.date,
       TO_CHAR(sp.date, 'FMMonth DD, YYYY') AS formatted_date,
       o.name AS organization_name
     FROM service_project AS sp
@@ -117,6 +118,7 @@ const getProjectsByCategoryId = async (categoryId) => {
       sp.title,
       sp.description,
       sp.location,
+      sp.date,
       TO_CHAR(sp.date, 'FMMonth DD, YYYY') AS formatted_date,
       o.name AS organization_name
     FROM service_project AS sp
@@ -133,6 +135,71 @@ const getProjectsByCategoryId = async (categoryId) => {
 };
 
 // ==========================================
+// CREATE A NEW SERVICE PROJECT
+// ==========================================
+
+const createProject = async (
+  organizationId,
+  title,
+  description,
+  location,
+  date
+) => {
+  const sql = `
+    INSERT INTO service_project
+      (organization_id, title, description, location, date)
+    VALUES ($1, $2, $3, $4, $5)
+    RETURNING *;
+  `;
+
+  const result = await pool.query(sql, [
+    organizationId,
+    title,
+    description,
+    location,
+    date,
+  ]);
+
+  return result.rows[0];
+};
+
+// ==========================================
+// UPDATE AN EXISTING SERVICE PROJECT
+// ==========================================
+
+const updateProject = async (
+  projectId,
+  organizationId,
+  title,
+  description,
+  location,
+  date
+) => {
+  const sql = `
+    UPDATE service_project
+    SET
+      organization_id = $1,
+      title = $2,
+      description = $3,
+      location = $4,
+      date = $5
+    WHERE project_id = $6
+    RETURNING *;
+  `;
+
+  const result = await pool.query(sql, [
+    organizationId,
+    title,
+    description,
+    location,
+    date,
+    projectId,
+  ]);
+
+  return result.rows[0];
+};
+
+// ==========================================
 // EXPORT MODEL FUNCTIONS
 // ==========================================
 
@@ -140,5 +207,7 @@ export {
   getAllProjects,
   getProjectsByOrganizationId,
   getProjectById,
-  getProjectsByCategoryId
+  getProjectsByCategoryId,
+  createProject,
+  updateProject,
 };
