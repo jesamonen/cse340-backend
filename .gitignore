@@ -16,3 +16,6 @@ npm-debug.log*
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Temporary administrator creation script
+scripts/createAdmin.js

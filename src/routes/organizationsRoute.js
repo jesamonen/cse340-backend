@@ -7,15 +7,17 @@ import {
   createOrganizationHandler,
 } from "../controllers/organizationsController.js";
 
+import { requireRole } from "../middleware/auth.js";
+
 const router = express.Router();
 
-// Display all organizations
+// Display all organizations (public)
 router.get("/", buildOrganizations);
 
-// Display create organization form
-router.get("/new", buildAddOrganization);
+// Display create organization form (admin only)
+router.get("/new", requireRole("admin"), buildAddOrganization);
 
-// Process create organization form
-router.post("/new", createOrganizationHandler);
+// Process create organization form (admin only)
+router.post("/new", requireRole("admin"), createOrganizationHandler);
 
 export default router;

@@ -1,4 +1,5 @@
-﻿<%- include('partials/header') %>
+﻿
+<%- include('partials/header') %>
 
 <main class="container">
 
@@ -6,9 +7,11 @@
     <h1>Service Project Categories</h1>
     <p>Explore volunteer opportunities by area of interest.</p>
 
-    <p>
-      <a href="/categories/new-category">Add New Category</a>
-    </p>
+    <% if (user && user.role === "admin") { %>
+      <p>
+        <a href="/categories/new-category">Add New Category</a>
+      </p>
+    <% } %>
   </section>
 
   <section class="card-grid">
@@ -31,11 +34,13 @@
             View Category Projects
           </a>
 
-          <p>
-            <a href="/categories/edit-category/<%= category.category_id %>">
-              Edit Category
-            </a>
-          </p>
+          <% if (user && user.role === "admin") { %>
+            <p>
+              <a href="/categories/edit-category/<%= category.category_id %>">
+                Edit Category
+              </a>
+            </p>
+          <% } %>
 
         </article>
 

@@ -9,17 +9,19 @@ import {
   editCategory,
 } from "../controllers/categoriesController.js";
 
+import { requireRole } from "../middleware/auth.js";
+
 const router = express.Router();
 
-// Display all categories
+// Display all categories (public)
 router.get("/", buildCategories);
 
-// Add category
-router.get("/new-category", buildAddCategory);
-router.post("/new-category", addCategory);
+// Add category (admin only)
+router.get("/new-category", requireRole("admin"), buildAddCategory);
+router.post("/new-category", requireRole("admin"), addCategory);
 
-// Edit category
-router.get("/edit-category/:id", buildEditCategory);
-router.post("/edit-category/:id", editCategory);
+// Edit category (admin only)
+router.get("/edit-category/:id", requireRole("admin"), buildEditCategory);
+router.post("/edit-category/:id", requireRole("admin"), editCategory);
 
 export default router;

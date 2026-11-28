@@ -7,9 +7,12 @@
     <h1>Community Service Projects</h1>
     <p>Explore activities that help improve lives and strengthen communities.</p>
 
-    <p>
-      <a href="/projects/new">Add New Project</a>
-    </p>
+    <% if (user && user.role === "admin") { %>
+      <p>
+        <a href="/projects/new">Add New Project</a>
+      </p>
+    <% } %>
+
   </section>
 
   <section class="card-grid">
@@ -47,11 +50,13 @@
             View Project Details
           </a>
 
-          <p>
-            <a href="/project/edit/<%= project.project_id %>">
-              Edit Project
-            </a>
-          </p>
+          <% if (user && user.role === "admin") { %>
+            <p>
+              <a href="/project/edit/<%= project.project_id %>">
+                Edit Project
+              </a>
+            </p>
+          <% } %>
 
         </article>
 

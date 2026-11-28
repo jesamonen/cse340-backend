@@ -1,0 +1,18 @@
+
+<%- include('../partials/header') %>
+
+<main class="container">
+  <h1>Dashboard</h1>
+
+  <p>Welcome, <%= user.name %>!</p>
+
+  <p>You are logged in as: <strong><%= user.role %></strong></p>
+
+  <p>Use the navigation links to explore the community service projects.</p>
+
+  <form action="/logout" method="POST">
+    <button type="submit">Log Out</button>
+  </form>
+</main>
+
+<%- include('../partials/footer') %>

@@ -31,50 +31,62 @@
         <%= project.formatted_date %>
       </p>
 
-      <p>
-        <a href="/project/edit/<%= project.project_id %>">
-          Edit Project
-        </a>
-      </p>
+      <% if (user && user.role === "admin") { %>
+        <p>
+          <a href="/project/edit/<%= project.project_id %>">
+            Edit Project
+          </a>
+        </p>
+      <% } %>
+
     </section>
 
     <section>
       <h2>Project Categories</h2>
 
-      <form
-        action="/project/<%= project.project_id %>/categories"
-        method="POST"
-      >
+      <% if (user && user.role === "admin") { %>
 
-        <% if (categories && categories.length > 0) { %>
+        <form
+          action="/project/<%= project.project_id %>/categories"
+          method="POST"
+        >
 
-          <% categories.forEach(category => { %>
+          <% if (categories && categories.length > 0) { %>
 
-            <div>
-              <input
-                type="checkbox"
-                id="category_<%= category.category_id %>"
-                name="category_ids"
-                value="<%= category.category_id %>"
-                <%= assignedCategoryIds.includes(category.category_id) ? "checked" : "" %>
-              >
+            <% categories.forEach(category => { %>
 
-              <label for="category_<%= category.category_id %>">
-                <%= category.category_name %>
-              </label>
-            </div>
+              <div>
+                <input
+                  type="checkbox"
+                  id="category_<%= category.category_id %>"
+                  name="category_ids"
+                  value="<%= category.category_id %>"
+                  <%= assignedCategoryIds.includes(category.category_id) ? "checked" : "" %>
+                >
 
-          <% }) %>
+                <label for="category_<%= category.category_id %>">
+                  <%= category.category_name %>
+                </label>
+              </div>
 
-          <button type="submit">Save Categories</button>
+            <% }) %>
 
-        <% } else { %>
+            <button type="submit">Save Categories</button>
 
-          <p>No categories are available.</p>
+          <% } else { %>
 
-        <% } %>
+            <p>No categories are available.</p>
 
-      </form>
+          <% } %>
+
+        </form>
+
+      <% } else { %>
+
+        <p>Project categories are managed by administrators.</p>
+
+      <% } %>
+
     </section>
 
   <% } %>

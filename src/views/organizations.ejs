@@ -2,16 +2,20 @@
 <%- include('partials/header') %>
 
 <main class="container">
+
   <section class="page-heading">
     <h1>Community Organizations</h1>
     <p>Discover organizations dedicated to making a positive difference.</p>
 
-    <p>
-      <a href="/organizations/new">Add New Organization</a>
-    </p>
+    <% if (user && user.role === "admin") { %>
+      <p>
+        <a href="/organizations/new">Add New Organization</a>
+      </p>
+    <% } %>
   </section>
 
   <section class="card-grid">
+
     <% if (organizations && organizations.length > 0) { %>
 
       <% organizations.forEach(organization => { %>
@@ -41,11 +45,13 @@
             View Organization
           </a>
 
-          <p>
-            <a href="/organization/edit/<%= organization.organization_id %>">
-              Edit Organization
-            </a>
-          </p>
+          <% if (user && user.role === "admin") { %>
+            <p>
+              <a href="/organization/edit/<%= organization.organization_id %>">
+                Edit Organization
+              </a>
+            </p>
+          <% } %>
 
         </article>
 
@@ -56,7 +62,9 @@
       <p>No organizations are currently available.</p>
 
     <% } %>
+
   </section>
+
 </main>
 
 <%- include('partials/footer') %>
