@@ -10,7 +10,7 @@ BEGIN;
 -- 1. DROP EXISTING TABLES
 -- This allows the database to be recreated.
 -- ==========================================
-
+DROP TABLE IF EXISTS project_volunteer CASCADE;
 DROP TABLE IF EXISTS project_category CASCADE;
 DROP TABLE IF EXISTS service_project CASCADE;
 DROP TABLE IF EXISTS category CASCADE;
@@ -142,6 +142,30 @@ CREATE TABLE project_category (
         ON DELETE CASCADE
 );
 
+
+-- ==========================================
+-- 9. CREATE PROJECT_VOLUNTEER JUNCTION TABLE
+-- Many-to-many relationship between users
+-- and service projects
+-- ==========================================
+
+CREATE TABLE project_volunteer (
+    user_id INTEGER NOT NULL,
+    project_id INTEGER NOT NULL,
+
+    CONSTRAINT pk_project_volunteer
+        PRIMARY KEY (user_id, project_id),
+
+    CONSTRAINT fk_project_volunteer_user
+        FOREIGN KEY (user_id)
+        REFERENCES users(user_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_project_volunteer_project
+        FOREIGN KEY (project_id)
+        REFERENCES service_project(project_id)
+        ON DELETE CASCADE
+);
 -- ==========================================
 -- 9. ASSOCIATE PROJECTS WITH CATEGORIES
 -- ==========================================

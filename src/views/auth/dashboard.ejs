@@ -10,6 +10,43 @@
 
   <p>Use the navigation links to explore the community service projects.</p>
 
+  <section class="card">
+    <h2>My Volunteer Projects</h2>
+
+    <% if (projects && projects.length > 0) { %>
+      <% projects.forEach(project => { %>
+        <article>
+          <h3>
+            <a href="/project/<%= project.project_id %>">
+              <%= project.title %>
+            </a>
+          </h3>
+
+          <p><strong>Organization:</strong> <%= project.organization_name %></p>
+
+          <p><strong>Location:</strong> <%= project.location %></p>
+
+          <p><strong>Date:</strong> <%= project.formatted_date %></p>
+
+          <form
+            action="/project/<%= project.project_id %>/remove-volunteer"
+            method="POST"
+          >
+            <button type="submit">Remove Me from This Project</button>
+          </form>
+        </article>
+
+        <hr>
+      <% }) %>
+    <% } else { %>
+      <p>You have not volunteered for any projects yet.</p>
+      <p>
+        Visit the <a href="/projects">projects page</a> to find a project
+        you would like to participate in.
+      </p>
+    <% } %>
+  </section>
+
   <form action="/logout" method="POST">
     <button type="submit">Log Out</button>
   </form>

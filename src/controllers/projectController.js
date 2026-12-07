@@ -10,6 +10,12 @@ import {
   updateProjectCategories,
 } from "../models/categories.js";
 
+import {
+  addVolunteer,
+  removeVolunteer,
+  isVolunteer,
+} from "../models/volunteers.js";
+
 import { getAllOrganizations } from "../models/organizations.js";
 
 // Build the project detail page
@@ -30,12 +36,75 @@ const buildProjectDetail = async (req, res, next) => {
       (category) => category.category_id
     );
 
+    // Check whether the logged-in user is volunteering
+    let isVolunteering = false;
+
+    if (req.session.user) {
+      isVolunteering = await isVolunteer(
+        req.session.user.user_id,
+        projectId
+      );
+    }
+
     res.render("project", {
       title: project.title,
       project,
       categories,
       assignedCategoryIds,
+      isVolunteering,
     });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// Allow a logged-in user to volunteer for a project
+const volunteerForProject = async (req, res, next) => {
+  try {
+    const projectId = Number(req.params.id);
+    const userId = req.session.user.user_id;
+
+    if (!Number.isInteger(projectId) || projectId < 1) {
+      return res.status(400).send("Invalid project ID");
+    }
+
+    const project = await getProjectById(projectId);
+
+    if (!project) {
+      return res.status(404).send("Project not found");
+    }
+
+    await addVolunteer(userId, projectId);
+
+    req.flash("success", "You are now volunteering for this project.");
+
+    return res.redirect(`/project/${projectId}`);
+  } catch (error) {
+    next(error);
+  }
+};
+
+// Allow a logged-in user to remove themselves from a project
+const removeVolunteerFromProject = async (req, res, next) => {
+  try {
+    const projectId = Number(req.params.id);
+    const userId = req.session.user.user_id;
+
+    if (!Number.isInteger(projectId) || projectId < 1) {
+      return res.status(400).send("Invalid project ID");
+    }
+
+    const project = await getProjectById(projectId);
+
+    if (!project) {
+      return res.status(404).send("Project not found");
+    }
+
+    await removeVolunteer(userId, projectId);
+
+    req.flash("success", "You have removed yourself from this project.");
+
+    return res.redirect(`/project/${projectId}`);
   } catch (error) {
     next(error);
   }
@@ -168,9 +237,12 @@ const updateProjectCategoriesHandler = async (req, res, next) => {
   }
 };
 
+// Export controller functions
 export {
   buildProjectDetail,
   buildEditProject,
   updateProjectHandler,
   updateProjectCategoriesHandler,
+  volunteerForProject,
+  removeVolunteerFromProject,
 };

@@ -6,6 +6,8 @@ import {
   getUserByEmail,
 } from "../models/users.js";
 
+import { getProjectsByUserId } from "../models/volunteers.js";
+
 // Display registration page
 const buildRegister = (req, res) => {
   res.render("auth/register", {
@@ -111,11 +113,20 @@ const logoutUser = (req, res) => {
   return res.redirect("/login");
 };
 
-// Display protected dashboard
-const buildDashboard = (req, res) => {
-  res.render("auth/dashboard", {
-    title: "Dashboard",
-  });
+// Display protected dashboard and volunteer projects
+const buildDashboard = async (req, res, next) => {
+  try {
+    const userId = req.session.user.user_id;
+
+    const projects = await getProjectsByUserId(userId);
+
+    res.render("auth/dashboard", {
+      title: "Dashboard",
+      projects,
+    });
+  } catch (error) {
+    next(error);
+  }
 };
 
 export {
